@@ -15,7 +15,8 @@ It includes:
 - the Chinese translation adapter and grounded DeepSeek writer;
 - the 30-document fictional policy KB;
 - selected model heads, Qwen Plain42 adapter and selected embedding caches;
-- the final 13-page PPTX under `deliverables/`;
+- the final 14-page PPTX;
+- the course project report (PDF and editable DOCX);
 - tests, reports, the PPT analysis figures and the two-page operation card.
 
 ## API-first launch

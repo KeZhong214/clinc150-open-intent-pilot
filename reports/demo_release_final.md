@@ -164,10 +164,11 @@ OK
 
 | 文件 | 大小 | SHA256 |
 |---|---:|---|
-| `dist/OpenIntent_course_submission_clean.zip` | 261,980,984 B | `3b42b782106d6091b1d7036a37d85f8afe20a4fc9c6eb9294f5cce0cf795552d` |
+| `dist/第25组-少样本开放意图识别与智能客服.zip` | 271,843,989 B | `07a64bf15e06276629108afcc8ddd4712398c57cfe2b61ca1d51a4322479976a` |
 
-提交包已删除 `configs/demo_api.env`、访问令牌和所有真实 Key，并加入
-原机 Windows `.venv/`。
+最终提交包已删除 `configs/demo_api.env`、访问令牌和所有真实 Key，并加入
+原机 Windows `.venv/`、14 页 PPTX、项目报告（DOCX/PDF）和 AI 使用记录。
+`OpenIntent_course_submission_clean.zip` 是同一内容的未重命名版本，仅作备份。
 
 `zipfile.testzip()`：`OK`。  
 包含：
@@ -180,7 +181,8 @@ OK
 - 3 个 embedding 缓存；
 - 30 条虚构政策；
 - 核心结果 CSV、5 张最终分析图；
-- 13 页最终 PPTX（新增文献调研页）；
+- 14 页最终 PPTX（含文献调研页与 AI 使用记录页）；
+- 项目报告 PDF/DOCX（含 AI 使用截图、个人贡献、代码附录）；
 - 完整 API 卡片/取消成功截图；
 - 本地 Windows `.venv/`；
 - 两页操作卡和 README。
