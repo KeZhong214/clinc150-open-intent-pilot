@@ -40,9 +40,13 @@ def main() -> int:
         p = target / rel
         if p.exists():
             p.unlink()
-    (target / "README_SUBMISSION.md").write_text(
-        (ROOT / "README_SUBMISSION.md").read_text(encoding="utf-8"), encoding="utf-8"
-    )
+    venv = ROOT / ".venv"
+    if venv.exists():
+        shutil.copytree(venv, target / ".venv")
+    for rel in ["README_FULL.md", "README_SUBMISSION.md"]:
+        source = ROOT / rel
+        if source.exists():
+            (target / rel).write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
     write_manifest(target)
     result = zip_dir(target, OUT)
     print(result)

@@ -157,21 +157,17 @@ OK
   离线模式使用已验证中文短句、英文可控输入 + 中文模板，不声称 API 提升 TSR。
 - 本次 API 实验是 demo 可用性验证，没有在 120 条模拟任务上重新评分。
 
-## 8. 完整项目 ZIP
+## 8. 最终提交 ZIP
 
-主交付：
-
-| 文件 | 大小 | SHA256 |
-|---|---:|---|
-| `dist/OpenIntent_full_demo_project.zip` | 54,903,372 B | `41a858c716a38333b5fc5bb6ecea0f1db7bd2d8fb32c28db6debb98b7da8bd1c` |
-
-**安全提交包（发给老师用这个，不含 API Key）**：
+本机 `configs/demo_api.env`、演示访问令牌以及含 Key 的私有完整包已删除。
+现在只保留最终提交包：
 
 | 文件 | 大小 | SHA256 |
 |---|---:|---|
-| `dist/OpenIntent_course_submission_clean.zip` | 54,906,546 B | `dd915402ba31bca23bfd27751d4d9330ca6db0bf74791afa2b906bd0852c03e0` |
+| `dist/OpenIntent_course_submission_clean.zip` | 261,980,984 B | `3b42b782106d6091b1d7036a37d85f8afe20a4fc9c6eb9294f5cce0cf795552d` |
 
-`OpenIntent_full_demo_project.zip` 含本机 `configs/demo_api.env`，只用于本机演示，不要发给老师或上传 GitHub。提交包已删除该文件、访问令牌和所有真实 Key。
+提交包已删除 `configs/demo_api.env`、访问令牌和所有真实 Key，并加入
+原机 Windows `.venv/`。
 
 `zipfile.testzip()`：`OK`。  
 包含：
@@ -185,11 +181,11 @@ OK
 - 30 条虚构政策；
 - 核心结果 CSV、5 张最终分析图；
 - 13 页最终 PPTX（新增文献调研页）；
-- 完整 API 环境配置 `configs/demo_api.env`（本地敏感）；
 - 完整 API 卡片/取消成功截图；
+- 本地 Windows `.venv/`；
 - 两页操作卡和 README。
 
-排除：`.venv`、`data/raw`、旧界面、旧截图、历史全量预测 CSV、
+排除：`data/raw`、旧界面、旧截图、历史全量预测 CSV、
 session DB、临时日志和 `.release_staging`。Git 历史未改动。
 
 ## 9. 操作卡

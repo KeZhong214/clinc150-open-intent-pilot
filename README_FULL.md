@@ -53,6 +53,6 @@ the original Windows machine (or link the original model cache).
 
 ## Security
 
-`configs/demo_api.env` is included **only in this local ZIP**, is ignored by
-Git, and must not be uploaded to GitHub, sent in chat, or shown in a screenshot.
-The launcher and preflight never echo the key.
+`configs/demo_api.env` is local-only, ignored by Git, and must not be uploaded
+to GitHub, sent in chat, or shown in a screenshot. The launcher and preflight
+never echo the key. The course submission ZIP intentionally excludes it.

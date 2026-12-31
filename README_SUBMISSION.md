@@ -9,6 +9,7 @@
 - 课堂演示入口与启动脚本：`app_demo.py`、`start_full_demo.ps1`
 - 完整源码：`src/`
 - 模型配置、所选 heads、Plain42 adapter、embedding 缓存、30 条虚构政策
+- 本地 Python 虚拟环境 `.venv/`（Windows 平台；由原机 `.venv` 直接打包）
 - 核心结果 CSV、最终分析图、测试、报告与操作卡
 - 数据集支持集和必要 manifest
 - `RELEASE_MANIFEST.json` 与 `SHA256SUMS.txt`
@@ -17,12 +18,12 @@
 
 - `configs/demo_api.env`：**真实 API Key 不在提交包中**
 - 演示访问令牌
-- `.venv`、`data/raw`、session DB、旧 Streamlit 界面、旧截图、历史全量预测 CSV
+- `data/raw`、session DB、旧 Streamlit 界面、旧截图、历史全量预测 CSV
 - 基础 Qwen/GTE 模型权重（本机 `data/model_cache`，约 1.94 GB）
 
 ## 本地运行
 
-需要本机已有基础模型缓存（或在原工作目录运行）：
+需要本机已有基础模型缓存；本包已带原机 Windows `.venv`，但 `.venv` 内的解释器路径仍指向原机 Python 安装位置，跨机器运行可能需要重建环境。
 
 ```powershell
 cd <解压目录>
