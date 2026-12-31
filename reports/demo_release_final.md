@@ -163,7 +163,15 @@ OK
 
 | 文件 | 大小 | SHA256 |
 |---|---:|---|
-| `dist/OpenIntent_full_demo_project.zip` | 54,903,335 B | `6058974ab92a76b13411106cd69658bf96eb2b81b6a7d93713b421d30a4d8550` |
+| `dist/OpenIntent_full_demo_project.zip` | 54,903,372 B | `41a858c716a38333b5fc5bb6ecea0f1db7bd2d8fb32c28db6debb98b7da8bd1c` |
+
+**安全提交包（发给老师用这个，不含 API Key）**：
+
+| 文件 | 大小 | SHA256 |
+|---|---:|---|
+| `dist/OpenIntent_course_submission_clean.zip` | 54,906,546 B | `dd915402ba31bca23bfd27751d4d9330ca6db0bf74791afa2b906bd0852c03e0` |
+
+`OpenIntent_full_demo_project.zip` 含本机 `configs/demo_api.env`，只用于本机演示，不要发给老师或上传 GitHub。提交包已删除该文件、访问令牌和所有真实 Key。
 
 `zipfile.testzip()`：`OK`。  
 包含：
