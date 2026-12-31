@@ -293,7 +293,7 @@ add_body(doc, "研究对象是“拒识路由 + 受限客服工具链”，不�
 
 # 2
 add_heading(doc, "2 数据来源与获取", 1)
-add_body(doc, "项目使用三个公开意图识别数据集，并在数据清洗前记录来源、版本、许可和原始计数。所有数据均从公开仓库或 Hugging Face 数据集卡获取；完整原始数据不放入提交包，只保留支持集、评估集 manifest、必要字段和审计文件。")
+add_body(doc, "项目使用三个公开意图识别数据集，并在数据清洗前记录来源、版本、许可和原始计数。所有数据均从公开仓库或 Hugging Face 数据集卡获取；完整原始数据不放入提交包；研究阶段在工作目录保留支持集、评估集 manifest、必要字段和审计文件；最终 20MB 提交包只放报告、PPT 和核心源码。")
 add_table(doc, ["数据集", "来源与许可", "原始规模（行）", "本项目实际使用角色行数"], [
     ["CLINC150", "github.com/clinc/oos-eval；CC BY 3.0；revision 828f8093", "train 15,000；val 3,000；test 4,500；oos_train/val/test 100/100/1,000", "2,300"],
     ["BANKING77", "Hugging Face PolyAI/banking77；CC BY 4.0；revision 18469841", "train 10,003；test 3,080", "4,280"],
@@ -330,7 +330,7 @@ code_block(doc, [
 ])
 add_body(doc, "manifest CSV 的字段包括：dataset、intent、domain、split、role、sample_id、text、open_set_label、support_rank、text_sha256、text_norm_sha256。support 文件还保留 shot 和 support_rank；text_sha256 用于精确重复审计，text_norm_sha256 用于规范化重复审计。JSON 文件记录选择种子、阈值、模型 revision、split 规则和 SHA-256。")
 add_body(doc, "客服 Agent 使用 SQLite 管理虚构业务状态。主要表为 customers、cards、transfers、disputes、tickets 与 audit_events；cards 存 card_id、customer_id、status、delivery_status、last4、activated_at，transfers 存 transfer_id、customer_id、amount、currency、status、recipient、created_at，audit_events 存每次工具调用的 session、参数与结果。每次演示会话可重置，审计记录保留；该库全部为虚构数据，不是真实银行或客户数据库。")
-add_body(doc, "运行环境记录在 data/manifest/environment.json：Windows 11、Python 3.14.4、PyTorch 2.11.0+cu128、RTX 5070 Laptop 8GB；最终提交包包含原机 .venv。模型基础权重约 1.94GB，位于 data/model_cache，不放入提交包。")
+add_body(doc, "运行环境记录在 data/manifest/environment.json：Windows 11、Python 3.14.4、PyTorch 2.11.0+cu128、RTX 5070 Laptop 8GB；原工作目录中有 .venv；为满足课程提交包不超过 20MB，最终提交包不包含 .venv。模型基础权重约 1.94GB，位于 data/model_cache，也不放入提交包。")
 
 # 5
 add_heading(doc, "5 分析方法", 1)
@@ -393,7 +393,7 @@ add_table(doc, ["阶段", "关键指令（按实际任务整理）", "AI 初稿/
     ["评测复现", "按冻结协议检查数据、阈值和结果；不得改写 test；保存修复前后对照", "给出固定 split 与 72 配置的检查清单，建议把 test 调参作为捷径", "拒绝在 test 上调参；保留 *_pre_fix；阈值只从开发集选择", "gate7_*；gate7_1_fix_report.md"],
     ["中文边界", "为汉字紧贴 CARD/TXN 的中文请求和确认流程补回归；未确认不能动账", "建议把中文确认词直接加入全局 YES_WORDS", "改为只在待确认状态接受；不改全局词表", "test_demo_release.py；src/gate8/agent.py"],
     ["API 验证", "验证 DeepSeek 只做翻译/润色；失败不能绕过路由、工具和权限；不伪造成功", "初版只用 24 tokens，reasoning 耗尽后返回空文本", "按真实 smoke 调整为 256/320/420；保留失败日志与回退路径", "full_demo_api_smoke.log；full_demo_api_success.png"],
-    ["材料与安全", "按课程指南检查材料；删除 API Key 与访问令牌；加入 .venv；按‘组别-报告题’命名", "初版提交包包含本机 Key，且本地模式被 token 校验误拦", "删除 Key/token；token 仅 LAN 模式启用；本地模式无 token；重跑无 Key 扫描", "submission_build_venv.log；README_SUBMISSION.md"],
+    ["材料与安全", "按课程指南检查材料；删除 API Key 与访问令牌；控制提交包 ≤20MB；按‘组别-报告题’命名", "初版提交包含 .venv、模型缓存和历史结果，达到 272MB，且包含本机 Key", "删除 Key/token；移除 .venv、模型权重、缓存和历史结果；只留报告、PPT 与核心源码", "group_package_build.log；README_SUBMISSION.md"],
 ], widths=[1.7, 4.0, 2.9, 3.7, 3.8], size=8.0)
 add_caption(doc, "表 6  AI 使用与人工改写记录。表中指令为实际任务的摘要；AI 输出没有替代实验数据和结果复核。")
 add_body(doc, "AI 建议的检查不是“看起来合理”，而是可执行证据：122 项测试、预检脚本、真实 API smoke、卡片/取消运行截图、ZIP testzip 和真实 Key 扫描。为了让检查结果可追溯，项目保留了 logs/、results/、figures/ppt_final_analysis/ 中的运行记录及图注；正文中的数值不来自 AI 的口头总结。")
@@ -440,7 +440,7 @@ for ref in refs:
 
 # Appendix A
 add_heading(doc, "附录 A 复现环境与代码结构", 1)
-add_body(doc, "复核环境：Windows 11、Python 3.14.4、PyTorch 2.11.0+cu128、NVIDIA GeForce RTX 5070 Laptop GPU；最终提交包已包含原机 .venv（Windows）。由于基础 Qwen/GTE 权重约 1.94GB，不进入提交包；运行完整模型需要本机 data/model_cache。")
+add_body(doc, "复核环境：Windows 11、Python 3.14.4、PyTorch 2.11.0+cu128、NVIDIA GeForce RTX 5070 Laptop GPU；原工作目录有 .venv，但最终提交包不包含它（为满足 20MB 限制）。由于基础 Qwen/GTE 权重约 1.94GB，不进入提交包；运行完整模型需要本机 data/model_cache。")
 code_block(doc, [
     "src/",
     "  prepare_data.py          # 官方数据读取、split、支持集与泄漏审计",
@@ -455,7 +455,7 @@ code_block(doc, [
     "app_gate8.py               # 课堂展示工作台",
 ])
 add_body(doc, "复现顺序：先核对 data/manifest 中的 split 与 SHA-256，再读取 results 中的冻结结果；运行 python -m unittest discover -s tests 检查 122 项回归；运行 preflight_demo.py 检查模型、缓存、KB 和路由；如要运行 API 模式，再从 configs/demo_api.env.example 复制并填入自己的 Key。")
-add_body(doc, "提交包不包含 data/raw、session DB、临时日志和 API Key；完整源码和图表源文件在 src/、results/、figures/ 中。")
+add_body(doc, "提交包不包含 data/raw、session DB、临时日志和 API Key；核心源码在 src/、tests/ 中；完整图表源文件仍在工作目录 results/、figures/ 中。")
 
 # Appendix B
 add_heading(doc, "附录 B 关键代码", 1)

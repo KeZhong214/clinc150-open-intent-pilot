@@ -157,38 +157,32 @@ OK
   离线模式使用已验证中文短句、英文可控输入 + 中文模板，不声称 API 提升 TSR。
 - 本次 API 实验是 demo 可用性验证，没有在 120 条模拟任务上重新评分。
 
-## 8. 最终提交 ZIP
+## 8. 最终提交 ZIP（≤20 MB）
 
 本机 `configs/demo_api.env`、演示访问令牌以及含 Key 的私有完整包已删除。
-现在只保留最终提交包：
+现在只保留最终 20MB 限制提交包：
 
 | 文件 | 大小 | SHA256 |
 |---|---:|---|
-| `dist/第25组-少样本开放意图识别与智能客服.zip` | 271,843,989 B | `07a64bf15e06276629108afcc8ddd4712398c57cfe2b61ca1d51a4322479976a` |
+| `dist/第25组-少样本开放意图识别与智能客服.zip` | 4,581,169 B | `07a29c01262f94e52793f2b1d8d0cfdc9ce560b3475d3697071f7c851eedbe94` |
 
-最终提交包已删除 `configs/demo_api.env`、访问令牌和所有真实 Key，并加入
-原机 Windows `.venv/`、14 页 PPTX、项目报告（DOCX/PDF）和 AI 使用记录。
-`OpenIntent_course_submission_clean.zip` 是同一内容的未重命名版本，仅作备份。
+为满足文件不超过 20MB 的提交限制，已从本包删除 `.venv/`、模型
+head/adapter/embedding 缓存、`data/raw`、完整 results/figures 和旧 13 页 PPT；
+只保留报告、答辩 PPT、核心源码与必要说明。
 
 `zipfile.testzip()`：`OK`。  
 包含：
 
-- 完整 `app_gate8.py` 工作台；
-- `start_full_demo.ps1`、`preflight_demo.py`；
-- 完整源码 `src/`；
-- 3 个所选 head/checkpoint；
-- Plain42 adapter；
-- 3 个 embedding 缓存；
-- 30 条虚构政策；
-- 核心结果 CSV、5 张最终分析图；
 - 14 页最终 PPTX（含文献调研页与 AI 使用记录页）；
 - 项目报告 PDF/DOCX（含 AI 使用截图、个人贡献、代码附录）；
-- 完整 API 卡片/取消成功截图；
-- 本地 Windows `.venv/`；
-- 两页操作卡和 README。
+- 核心源码 `src/`、`tests/`；
+- `app_gate8.py`、`app_demo.py`、`preflight_demo.py`、启动脚本；
+- `requirements.txt`、配置示例、README；
+- `RELEASE_MANIFEST.json` 与 `SHA256SUMS.txt`。
 
-排除：`data/raw`、旧界面、旧截图、历史全量预测 CSV、
-session DB、临时日志和 `.release_staging`。Git 历史未改动。
+排除：`configs/demo_api.env`、访问令牌、`.venv/`、`data/raw`、模型基础权重、
+模型 heads/adapter/embedding 缓存、完整结果 CSV、图表源文件、旧界面、
+session DB、临时日志和旧 13 页 PPT。Git 历史未改动。
 
 ## 9. 操作卡
 
